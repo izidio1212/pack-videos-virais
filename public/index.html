@@ -19,7 +19,7 @@
     🔥 OFERTA RELÂMPAGO: ACESSO VITALÍCIO POR APENAS R$ 9,99 — LIBERAÇÃO AUTOMÁTICA NO GOOGLE DRIVE
   </div>
 
-  <!-- Hero Section -->
+  <!-- Hero Section + Chamada Principal no Topo -->
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-16 text-center">
     <span class="inline-block bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
       +5.000 Vídeos Prontos Para Postar e Viralizar
@@ -34,22 +34,22 @@
       O maior acervo organizado no Google Drive com vídeos em alta retenção para <strong>TikTok, Instagram Reels e YouTube Shorts</strong> — sem marca d'água e prontos para monetizar.
     </p>
 
-    <!-- Box de Checkout Direto -->
-    <div class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/30">
+    <!-- Box de Checkout 1 (Topo) -->
+    <div id="checkout-topo" class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/30">
       <div class="text-slate-400 text-sm line-through">De R$ 97,00 por apenas</div>
       <div class="text-5xl font-black text-white my-2">R$ 9,99</div>
       <div class="text-emerald-400 text-xs font-semibold mb-6">Pagamento único via Pix ou Cartão • Sem mensalidade</div>
 
       <input
         type="email"
-        id="emailCliente"
+        id="emailClienteTopo"
         placeholder="Seu melhor e-mail (opcional)"
         class="w-full mb-3 px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400"
       />
 
       <button
-        onclick="iniciarCheckout()"
-        id="btnComprar"
+        onclick="iniciarCheckout('emailClienteTopo', 'btnComprarTopo')"
+        id="btnComprarTopo"
         class="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
       >
         QUERO MEU ACESSO AGORA →
@@ -101,6 +101,137 @@
     </div>
   </section>
 
+  <!-- Tópicos Clicáveis / Perguntas Frequentes (Recebimento, Download, Reembolso) -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 py-14">
+    <h2 class="text-2xl sm:text-4xl font-black text-center mb-3">
+      Dúvidas Frequentes — Tudo Explicado
+    </h2>
+    <p class="text-slate-400 text-center text-sm sm:text-base mb-10">
+      Clique em cada tópico para ver como funciona o recebimento, o download e a garantia.
+    </p>
+
+    <div class="space-y-4">
+      <!-- Tópico 1: Como vou receber -->
+      <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
+        <button
+          type="button"
+          onclick="alternarFaq('faq-receber', 'seta-receber')"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          aria-expanded="false"
+        >
+          <span class="font-bold text-base sm:text-lg text-white">📦 Como vou receber o pack após o pagamento?</span>
+          <span id="seta-receber" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+        </button>
+        <div id="faq-receber" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
+          Assim que o pagamento de <strong>R$ 9,99</strong> for aprovado pelo Mercado Pago (via Pix ou cartão), o sistema valida a confirmação automaticamente e libera na tela o botão direto para acessar a pasta completa no <strong>Google Drive</strong>, com acesso vitalício e sem mensalidade.
+        </div>
+      </div>
+
+      <!-- Tópico 2: Como baixar -->
+      <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
+        <button
+          type="button"
+          onclick="alternarFaq('faq-baixar', 'seta-baixar')"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          aria-expanded="false"
+        >
+          <span class="font-bold text-base sm:text-lg text-white">⬇️ Como faço para baixar os vídeos no celular ou computador?</span>
+          <span id="seta-baixar" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+        </button>
+        <div id="faq-baixar" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
+          Ao abrir a pasta no Google Drive, você pode visualizar os vídeos, baixar pastas inteiras ou selecionar os clipes que quiser para salvar direto no seu celular ou PC. Depois é só adicionar sua legenda, música ou narração e postar no TikTok, Reels ou Shorts.
+        </div>
+      </div>
+
+      <!-- Tópico 3: Reembolso e Garantia -->
+      <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
+        <button
+          type="button"
+          onclick="alternarFaq('faq-reembolso', 'seta-reembolso')"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          aria-expanded="false"
+        >
+          <span class="font-bold text-base sm:text-lg text-white">🛡️ Como funciona o reembolso e a garantia?</span>
+          <span id="seta-reembolso" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+        </button>
+        <div id="faq-reembolso" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
+          O pagamento é processado com segurança pelo <strong>Mercado Pago</strong>. Caso você tenha qualquer problema com o acesso ou o material não atenda às suas expectativas dentro do prazo de garantia de 7 dias, basta solicitar o reembolso pelo próprio canal de suporte/pagamento utilizado na compra para análise e devolução conforme as regras da plataforma.
+        </div>
+      </div>
+
+      <!-- Tópico 4: Preciso pagar mensalidade? -->
+      <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
+        <button
+          type="button"
+          onclick="alternarFaq('faq-mensalidade', 'seta-mensalidade')"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          aria-expanded="false"
+        >
+          <span class="font-bold text-base sm:text-lg text-white">💳 Tem alguma mensalidade ou cobrança escondida?</span>
+          <span id="seta-mensalidade" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+        </button>
+        <div id="faq-mensalidade" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
+          Não! O valor de <strong>R$ 9,99</strong> é pagamento único. Você paga uma vez só e garante acesso contínuo ao acervo no Google Drive sem renovação automática ou cobranças recorrentes.
+        </div>
+      </div>
+
+      <!-- Tópico 5: Posso usar em várias redes sociais? -->
+      <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
+        <button
+          type="button"
+          onclick="alternarFaq('faq-redes', 'seta-redes')"
+          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          aria-expanded="false"
+        >
+          <span class="font-bold text-base sm:text-lg text-white">📲 Posso postar em TikTok, Reels, Shorts e páginas dark?</span>
+          <span id="seta-redes" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+        </button>
+        <div id="faq-redes" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
+          Sim! Os vídeos foram separados por temas para facilitar a criação de conteúdo diário em perfis de entretenimento, cortes, motivação, lifestyle, games e canais de vídeos curtos.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chamada Final para Comprar (Rodapé / Final da Página) -->
+  <section id="checkout-final" class="max-w-4xl mx-auto px-4 pt-6 pb-16 text-center">
+    <div class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/40">
+      <span class="inline-block bg-emerald-500/15 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+        Última Chamada • Acesso Imediato
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">
+        Comece a Postar Hoje Mesmo
+      </h2>
+      <p class="text-slate-400 text-sm mb-4">
+        Garanta o pack com +5.000 vídeos organizados no Google Drive por apenas:
+      </p>
+
+      <div class="text-slate-400 text-xs line-through">De R$ 97,00 por apenas</div>
+      <div class="text-5xl font-black text-white my-1">R$ 9,99</div>
+      <div class="text-emerald-400 text-xs font-semibold mb-5">Pagamento único • Pix ou Cartão</div>
+
+      <input
+        type="email"
+        id="emailClienteFinal"
+        placeholder="Seu melhor e-mail (opcional)"
+        class="w-full mb-3 px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400"
+      />
+
+      <button
+        onclick="iniciarCheckout('emailClienteFinal', 'btnComprarFinal')"
+        id="btnComprarFinal"
+        class="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
+      >
+        GARANTIR MEU ACESSO POR R$ 9,99 →
+      </button>
+
+      <div class="mt-4 flex items-center justify-center gap-4 text-xs text-slate-400">
+        <span>🔒 Mercado Pago Oficial</span>
+        <span>⚡ Liberação Imediata</span>
+      </div>
+    </div>
+  </section>
+
   <!-- Modal de Liberação Validada pelo Servidor -->
   <div id="modalLiberacao" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-[#0f1018] border border-emerald-500/40 rounded-2xl p-8 text-center shadow-2xl">
@@ -148,7 +279,7 @@
   <!-- Botão Flutuante para Celular -->
   <div class="fixed bottom-4 left-4 right-4 z-40 sm:hidden">
     <button
-      onclick="iniciarCheckout()"
+      onclick="iniciarCheckout('emailClienteTopo', 'btnComprarTopo')"
       class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm shadow-2xl neon-glow cursor-pointer"
     >
       GARANTIR PACK POR R$ 9,99 →
@@ -162,95 +293,27 @@
   <script>
     let driveUrlLiberado = '';
 
-    async function iniciarCheckout() {
-      const btn = document.getElementById('btnComprar');
-      const email = document.getElementById('emailCliente').value.trim();
+    function alternarFaq(conteudoId, setaId) {
+      const conteudo = document.getElementById(conteudoId);
+      const seta = document.getElementById(setaId);
+      const estaOculto = conteudo.classList.contains('hidden');
+
+      if (estaOculto) {
+        conteudo.classList.remove('hidden');
+        seta.innerText = '−';
+      } else {
+        conteudo.classList.add('hidden');
+        seta.innerText = '+';
+      }
+    }
+
+    async function iniciarCheckout(inputId, btnId) {
+      const btn = document.getElementById(btnId);
+      const inputEmail = document.getElementById(inputId);
+      const email = inputEmail ? inputEmail.value.trim() : '';
+      const textoOriginal = btn ? btn.innerText : 'QUERO MEU ACESSO AGORA →';
 
       if (btn) {
         btn.disabled = true;
         btn.innerText = 'GERANDO CHECKOUT SEGURO...';
       }
-
-      try {
-        const res = await fetch('/api/criar-pagamento', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email })
-        });
-        const data = await res.json();
-
-        if (data.init_point) {
-          localStorage.setItem('ultimo_pedido_mp', data.pedidoId);
-          window.location.href = data.init_point;
-        } else {
-          alert('Não foi possível iniciar o pagamento. Tente novamente.');
-          if (btn) {
-            btn.disabled = false;
-            btn.innerText = 'QUERO MEU ACESSO AGORA →';
-          }
-        }
-      } catch (err) {
-        alert('Erro de conexão ao gerar pagamento.');
-        if (btn) {
-          btn.disabled = false;
-          btn.innerText = 'QUERO MEU ACESSO AGORA →';
-        }
-      }
-    }
-
-    async function verificarPagamento() {
-      const params = new URLSearchParams(window.location.search);
-      const pedido = params.get('pedido') || localStorage.getItem('ultimo_pedido_mp');
-      const paymentId = params.get('payment_id') || params.get('collection_id');
-
-      if (!pedido && !paymentId) return;
-
-      const modal = document.getElementById('modalLiberacao');
-      modal.classList.remove('hidden');
-
-      try {
-        const query = new URLSearchParams({
-          pedido: pedido || '',
-          payment_id: paymentId || ''
-        });
-        const res = await fetch(`/api/verificar?${query.toString()}`);
-        const data = await res.json();
-
-        if (data.aprovado && data.driveUrl) {
-          driveUrlLiberado = data.driveUrl;
-          document.getElementById('statusIcone').innerText = '✅';
-          document.getElementById('statusTitulo').innerText = 'Pagamento Confirmado!';
-          document.getElementById('statusTexto').innerText =
-            'Seu acesso ao pack completo de vídeos virais foi liberado com sucesso.';
-          document.getElementById('linkDriveFinal').href = data.driveUrl;
-          document.getElementById('areaDownload').classList.remove('hidden');
-          document.getElementById('btnTentarNovamente').classList.add('hidden');
-        } else {
-          document.getElementById('statusIcone').innerText = '⏳';
-          document.getElementById('statusTitulo').innerText = 'Aguardando Confirmação';
-          document.getElementById('statusTexto').innerText =
-            data.mensagem || 'Se você acabou de pagar no Pix, aguarde 5 segundos e clique abaixo.';
-          document.getElementById('btnTentarNovamente').classList.remove('hidden');
-        }
-      } catch (e) {
-        document.getElementById('statusTitulo').innerText = 'Erro ao verificar';
-        document.getElementById('btnTentarNovamente').classList.remove('hidden');
-      }
-    }
-
-    function copiarLinkDrive() {
-      if (!driveUrlLiberado) return;
-      navigator.clipboard.writeText(driveUrlLiberado);
-      alert('Link do Google Drive copiado!');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      const params = new URLSearchParams(window.location.search);
-      if (params.has('pedido') || params.has('payment_id') || params.has('collection_id') || params.has('erro')) {
-        verificarPagamento();
-      }
-    });
-  </script>
-</body>
-</html>
-```[cite: 4, 7]
