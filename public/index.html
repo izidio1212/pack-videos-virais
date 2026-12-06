@@ -14,10 +14,12 @@
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-black">
 
+  <!-- Barra de Urgência -->
   <div class="bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 text-black text-center py-2 px-4 text-xs sm:text-sm font-bold tracking-wide">
     🔥 OFERTA RELÂMPAGO: ACESSO VITALÍCIO POR APENAS R$ 9,99 — LIBERAÇÃO AUTOMÁTICA NO GOOGLE DRIVE
   </div>
 
+  <!-- Hero Section -->
   <header class="max-w-5xl mx-auto px-4 pt-12 pb-16 text-center">
     <span class="inline-block bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
       +5.000 Vídeos Prontos Para Postar e Viralizar
@@ -32,6 +34,7 @@
       O maior acervo organizado no Google Drive com vídeos em alta retenção para <strong>TikTok, Instagram Reels e YouTube Shorts</strong> — sem marca d'água e prontos para monetizar.
     </p>
 
+    <!-- Box de Checkout Direto -->
     <div class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/30">
       <div class="text-slate-400 text-sm line-through">De R$ 97,00 por apenas</div>
       <div class="text-5xl font-black text-white my-2">R$ 9,99</div>
@@ -59,6 +62,7 @@
     </div>
   </header>
 
+  <!-- Nichos Inclusos -->
   <section class="max-w-5xl mx-auto px-4 py-12">
     <h2 class="text-2xl sm:text-4xl font-black text-center mb-10">
       O Que Você Vai Receber Organizado por Pastas
@@ -97,6 +101,7 @@
     </div>
   </section>
 
+  <!-- Modal de Liberação Validada pelo Servidor -->
   <div id="modalLiberacao" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="max-w-md w-full bg-[#0f1018] border border-emerald-500/40 rounded-2xl p-8 text-center shadow-2xl">
       <div id="statusIcone" class="text-5xl mb-4">⏳</div>
@@ -140,7 +145,17 @@
     </div>
   </div>
 
-  <footer class="border-t border-white/10 py-8 text-center text-xs text-slate-500">
+  <!-- Botão Flutuante para Celular -->
+  <div class="fixed bottom-4 left-4 right-4 z-40 sm:hidden">
+    <button
+      onclick="iniciarCheckout()"
+      class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm shadow-2xl neon-glow cursor-pointer"
+    >
+      GARANTIR PACK POR R$ 9,99 →
+    </button>
+  </div>
+
+  <footer class="border-t border-white/10 py-8 pb-24 sm:pb-8 text-center text-xs text-slate-500">
     © 2026 Acervo Viral Digital • Todos os direitos reservados • Pagamento processado com segurança pelo Mercado Pago.
   </footer>
 
@@ -151,8 +166,10 @@
       const btn = document.getElementById('btnComprar');
       const email = document.getElementById('emailCliente').value.trim();
 
-      btn.disabled = true;
-      btn.innerText = 'GERANDO CHECKOUT SEGURO...';
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'GERANDO CHECKOUT SEGURO...';
+      }
 
       try {
         const res = await fetch('/api/criar-pagamento', {
@@ -167,13 +184,17 @@
           window.location.href = data.init_point;
         } else {
           alert('Não foi possível iniciar o pagamento. Tente novamente.');
-          btn.disabled = false;
-          btn.innerText = 'QUERO MEU ACESSO AGORA →';
+          if (btn) {
+            btn.disabled = false;
+            btn.innerText = 'QUERO MEU ACESSO AGORA →';
+          }
         }
       } catch (err) {
         alert('Erro de conexão ao gerar pagamento.');
-        btn.disabled = false;
-        btn.innerText = 'QUERO MEU ACESSO AGORA →';
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = 'QUERO MEU ACESSO AGORA →';
+        }
       }
     }
 
@@ -225,10 +246,11 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       const params = new URLSearchParams(window.location.search);
-      if (params.has('pedido') || params.has('payment_id') || params.has('collection_id')) {
+      if (params.has('pedido') || params.has('payment_id') || params.has('collection_id') || params.has('erro')) {
         verificarPagamento();
       }
     });
   </script>
 </body>
 </html>
+```[cite: 4, 7]
