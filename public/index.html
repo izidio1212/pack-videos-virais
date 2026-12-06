@@ -48,9 +48,10 @@
       />
 
       <button
-        onclick="iniciarCheckout('emailClienteTopo', 'btnComprarTopo')"
+        type="button"
         id="btnComprarTopo"
-        class="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
+        data-email-input="emailClienteTopo"
+        class="btn-checkout w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
       >
         QUERO MEU ACESSO AGORA →
       </button>
@@ -101,7 +102,7 @@
     </div>
   </section>
 
-  <!-- Tópicos Clicáveis / Perguntas Frequentes (Recebimento, Download, Reembolso) -->
+  <!-- Tópicos Clicáveis / Perguntas Frequentes -->
   <section id="faq" class="max-w-4xl mx-auto px-4 py-14">
     <h2 class="text-2xl sm:text-4xl font-black text-center mb-3">
       Dúvidas Frequentes — Tudo Explicado
@@ -111,80 +112,75 @@
     </p>
 
     <div class="space-y-4">
-      <!-- Tópico 1: Como vou receber -->
       <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
         <button
           type="button"
-          onclick="alternarFaq('faq-receber', 'seta-receber')"
-          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          data-faq-target="faq-receber"
+          class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
           aria-expanded="false"
         >
           <span class="font-bold text-base sm:text-lg text-white">📦 Como vou receber o pack após o pagamento?</span>
-          <span id="seta-receber" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+          <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-receber" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
           Assim que o pagamento de <strong>R$ 9,99</strong> for aprovado pelo Mercado Pago (via Pix ou cartão), o sistema valida a confirmação automaticamente e libera na tela o botão direto para acessar a pasta completa no <strong>Google Drive</strong>, com acesso vitalício e sem mensalidade.
         </div>
       </div>
 
-      <!-- Tópico 2: Como baixar -->
       <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
         <button
           type="button"
-          onclick="alternarFaq('faq-baixar', 'seta-baixar')"
-          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          data-faq-target="faq-baixar"
+          class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
           aria-expanded="false"
         >
           <span class="font-bold text-base sm:text-lg text-white">⬇️ Como faço para baixar os vídeos no celular ou computador?</span>
-          <span id="seta-baixar" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+          <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-baixar" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
           Ao abrir a pasta no Google Drive, você pode visualizar os vídeos, baixar pastas inteiras ou selecionar os clipes que quiser para salvar direto no seu celular ou PC. Depois é só adicionar sua legenda, música ou narração e postar no TikTok, Reels ou Shorts.
         </div>
       </div>
 
-      <!-- Tópico 3: Reembolso e Garantia -->
       <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
         <button
           type="button"
-          onclick="alternarFaq('faq-reembolso', 'seta-reembolso')"
-          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          data-faq-target="faq-reembolso"
+          class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
           aria-expanded="false"
         >
           <span class="font-bold text-base sm:text-lg text-white">🛡️ Como funciona o reembolso e a garantia?</span>
-          <span id="seta-reembolso" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+          <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-reembolso" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
           O pagamento é processado com segurança pelo <strong>Mercado Pago</strong>. Caso você tenha qualquer problema com o acesso ou o material não atenda às suas expectativas dentro do prazo de garantia de 7 dias, basta solicitar o reembolso pelo próprio canal de suporte/pagamento utilizado na compra para análise e devolução conforme as regras da plataforma.
         </div>
       </div>
 
-      <!-- Tópico 4: Preciso pagar mensalidade? -->
       <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
         <button
           type="button"
-          onclick="alternarFaq('faq-mensalidade', 'seta-mensalidade')"
-          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          data-faq-target="faq-mensalidade"
+          class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
           aria-expanded="false"
         >
           <span class="font-bold text-base sm:text-lg text-white">💳 Tem alguma mensalidade ou cobrança escondida?</span>
-          <span id="seta-mensalidade" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+          <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-mensalidade" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
           Não! O valor de <strong>R$ 9,99</strong> é pagamento único. Você paga uma vez só e garante acesso contínuo ao acervo no Google Drive sem renovação automática ou cobranças recorrentes.
         </div>
       </div>
 
-      <!-- Tópico 5: Posso usar em várias redes sociais? -->
       <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
         <button
           type="button"
-          onclick="alternarFaq('faq-redes', 'seta-redes')"
-          class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
+          data-faq-target="faq-redes"
+          class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
           aria-expanded="false"
         >
           <span class="font-bold text-base sm:text-lg text-white">📲 Posso postar em TikTok, Reels, Shorts e páginas dark?</span>
-          <span id="seta-redes" class="text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
+          <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-redes" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
           Sim! Os vídeos foram separados por temas para facilitar a criação de conteúdo diário em perfis de entretenimento, cortes, motivação, lifestyle, games e canais de vídeos curtos.
@@ -193,7 +189,7 @@
     </div>
   </section>
 
-  <!-- Chamada Final para Comprar (Rodapé / Final da Página) -->
+  <!-- Chamada Final para Comprar -->
   <section id="checkout-final" class="max-w-4xl mx-auto px-4 pt-6 pb-16 text-center">
     <div class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/40">
       <span class="inline-block bg-emerald-500/15 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
@@ -218,9 +214,10 @@
       />
 
       <button
-        onclick="iniciarCheckout('emailClienteFinal', 'btnComprarFinal')"
+        type="button"
         id="btnComprarFinal"
-        class="w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
+        data-email-input="emailClienteFinal"
+        class="btn-checkout w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
       >
         GARANTIR MEU ACESSO POR R$ 9,99 →
       </button>
@@ -252,7 +249,8 @@
           📂 ACESSAR PASTA NO GOOGLE DRIVE
         </a>
         <button
-          onclick="copiarLinkDrive()"
+          type="button"
+          id="btnCopiarDrive"
           class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer"
         >
           Copiar Link do Drive
@@ -260,15 +258,16 @@
       </div>
 
       <button
+        type="button"
         id="btnTentarNovamente"
-        onclick="verificarPagamento()"
         class="hidden mt-3 w-full py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-bold cursor-pointer"
       >
         Já paguei — Verificar novamente
       </button>
 
       <button
-        onclick="document.getElementById('modalLiberacao').classList.add('hidden')"
+        type="button"
+        id="btnFecharModal"
         class="mt-5 text-xs text-slate-500 hover:text-slate-300 underline cursor-pointer"
       >
         Fechar janela
@@ -279,8 +278,10 @@
   <!-- Botão Flutuante para Celular -->
   <div class="fixed bottom-4 left-4 right-4 z-40 sm:hidden">
     <button
-      onclick="iniciarCheckout('emailClienteTopo', 'btnComprarTopo')"
-      class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm shadow-2xl neon-glow cursor-pointer"
+      type="button"
+      id="btnComprarMobile"
+      data-email-input="emailClienteTopo"
+      class="btn-checkout w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm shadow-2xl neon-glow cursor-pointer"
     >
       GARANTIR PACK POR R$ 9,99 →
     </button>
@@ -291,29 +292,161 @@
   </footer>
 
   <script>
-    let driveUrlLiberado = '';
+    (function () {
+      let driveUrlLiberado = '';
 
-    function alternarFaq(conteudoId, setaId) {
-      const conteudo = document.getElementById(conteudoId);
-      const seta = document.getElementById(setaId);
-      const estaOculto = conteudo.classList.contains('hidden');
+      function configurarFaq() {
+        const botoes = document.querySelectorAll('.faq-trigger');
+        botoes.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-faq-target');
+            const conteudo = document.getElementById(targetId);
+            const seta = btn.querySelector('.faq-seta');
+            if (!conteudo) return;
 
-      if (estaOculto) {
-        conteudo.classList.remove('hidden');
-        seta.innerText = '−';
-      } else {
-        conteudo.classList.add('hidden');
-        seta.innerText = '+';
+            const estaFechado = conteudo.classList.contains('hidden');
+            if (estaFechado) {
+              conteudo.classList.remove('hidden');
+              btn.setAttribute('aria-expanded', 'true');
+              if (seta) seta.textContent = '−';
+            } else {
+              conteudo.classList.add('hidden');
+              btn.setAttribute('aria-expanded', 'false');
+              if (seta) seta.textContent = '+';
+            }
+          });
+        });
       }
-    }
 
-    async function iniciarCheckout(inputId, btnId) {
-      const btn = document.getElementById(btnId);
-      const inputEmail = document.getElementById(inputId);
-      const email = inputEmail ? inputEmail.value.trim() : '';
-      const textoOriginal = btn ? btn.innerText : 'QUERO MEU ACESSO AGORA →';
+      async function iniciarCheckout(btn, inputId) {
+        const inputEmail = inputId ? document.getElementById(inputId) : null;
+        const email = inputEmail ? inputEmail.value.trim() : '';
+        const textoOriginal = btn ? btn.textContent : 'QUERO MEU ACESSO AGORA →';
 
-      if (btn) {
-        btn.disabled = true;
-        btn.innerText = 'GERANDO CHECKOUT SEGURO...';
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'GERANDO CHECKOUT SEGURO...';
+        }
+
+        try {
+          const res = await fetch('/api/criar-pagamento', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.init_point) {
+            try {
+              localStorage.setItem('ultimo_pedido_mp', data.pedidoId);
+            } catch (e) {}
+            window.location.href = data.init_point;
+          } else {
+            alert(data.error || 'Não foi possível iniciar o pagamento. Verifique a configuração na Vercel e tente novamente.');
+            if (btn) {
+              btn.disabled = false;
+              btn.textContent = textoOriginal;
+            }
+          }
+        } catch (err) {
+          alert('Erro de conexão ao gerar pagamento. Verifique se o site está publicado na Vercel.');
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = textoOriginal;
+          }
+        }
       }
+
+      function configurarCheckouts() {
+        const botoes = document.querySelectorAll('.btn-checkout');
+        botoes.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const inputId = btn.getAttribute('data-email-input');
+            iniciarCheckout(btn, inputId);
+          });
+        });
+      }
+
+      async function verificarPagamento() {
+        const params = new URLSearchParams(window.location.search);
+        let pedidoSalvo = '';
+        try {
+          pedidoSalvo = localStorage.getItem('ultimo_pedido_mp') || '';
+        } catch (e) {}
+
+        const pedido = params.get('pedido') || pedidoSalvo;
+        const paymentId = params.get('payment_id') || params.get('collection_id');
+
+        if (!pedido && !paymentId) return;
+
+        const modal = document.getElementById('modalLiberacao');
+        if (modal) modal.classList.remove('hidden');
+
+        try {
+          const query = new URLSearchParams({
+            pedido: pedido || '',
+            payment_id: paymentId || ''
+          });
+          const res = await fetch('/api/verificar?' + query.toString());
+          const data = await res.json();
+
+          if (data.aprovado && data.driveUrl) {
+            driveUrlLiberado = data.driveUrl;
+            document.getElementById('statusIcone').textContent = '✅';
+            document.getElementById('statusTitulo').textContent = 'Pagamento Confirmado!';
+            document.getElementById('statusTexto').textContent =
+              'Seu acesso ao pack completo de vídeos virais foi liberado com sucesso.';
+            document.getElementById('linkDriveFinal').href = data.driveUrl;
+            document.getElementById('areaDownload').classList.remove('hidden');
+            document.getElementById('btnTentarNovamente').classList.add('hidden');
+          } else {
+            document.getElementById('statusIcone').textContent = '⏳';
+            document.getElementById('statusTitulo').textContent = 'Aguardando Confirmação';
+            document.getElementById('statusTexto').textContent =
+              data.mensagem || 'Se você acabou de pagar no Pix, aguarde 5 segundos e clique abaixo.';
+            document.getElementById('btnTentarNovamente').classList.remove('hidden');
+          }
+        } catch (e) {
+          document.getElementById('statusTitulo').textContent = 'Erro ao verificar';
+          document.getElementById('btnTentarNovamente').classList.remove('hidden');
+        }
+      }
+
+      function configurarModal() {
+        const btnCopiar = document.getElementById('btnCopiarDrive');
+        if (btnCopiar) {
+          btnCopiar.addEventListener('click', () => {
+            if (!driveUrlLiberado) return;
+            navigator.clipboard.writeText(driveUrlLiberado);
+            alert('Link do Google Drive copiado!');
+          });
+        }
+
+        const btnRepetir = document.getElementById('btnTentarNovamente');
+        if (btnRepetir) {
+          btnRepetir.addEventListener('click', verificarPagamento);
+        }
+
+        const btnFechar = document.getElementById('btnFecharModal');
+        if (btnFechar) {
+          btnFechar.addEventListener('click', () => {
+            const modal = document.getElementById('modalLiberacao');
+            if (modal) modal.classList.add('hidden');
+          });
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        configurarFaq();
+        configurarCheckouts();
+        configurarModal();
+
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('pedido') || params.has('payment_id') || params.has('collection_id') || params.has('erro')) {
+          verificarPagamento();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
