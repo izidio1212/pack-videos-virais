@@ -85,7 +85,7 @@
         type="button"
         id="btnComprarTopo"
         data-email-input="emailClienteTopo"
-        class="btn-checkout w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
+        class="btn-checkout w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
       >
         QUERO MEU ACESSO AGORA →
       </button>
@@ -289,7 +289,7 @@
           <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-suporte" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
-          Se tiver qualquer dúvida antes ou depois da compra, quiser ajuda com o acesso ou precisar registrar alguma observação, clique no botão do <strong>WhatsApp</strong> no canto da tela para falar diretamente com o nosso suporte.
+          Se tiver qualquer dúvida, quiser ajuda com o acesso ou precisar registrar alguma observação, clique no botão do <strong>WhatsApp</strong> no canto da tela para falar diretamente com o nosso suporte.
         </div>
       </div>
     </div>
@@ -316,4 +316,276 @@
         type="email"
         id="emailClienteFinal"
         placeholder="Seu melhor e-mail (opcional)"
-        class="w-full mb-3 px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400
+        class="w-full mb-3 px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400"
+      />
+
+      <button
+        type="button"
+        id="btnComprarFinal"
+        data-email-input="emailClienteFinal"
+        class="btn-checkout w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+      >
+        GARANTIR MEU ACESSO POR R$ 9,99 →
+      </button>
+
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
+        <span>🔒 Mercado Pago Oficial</span>
+        <span>⚡ Liberação Imediata</span>
+        <span>🛡️ Garantia de 7 Dias</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Liberação Validada pelo Servidor -->
+  <div id="modalLiberacao" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-[#0f1018] border border-emerald-500/40 rounded-2xl p-8 text-center shadow-2xl">
+      <div id="statusIcone" class="text-5xl mb-4">⏳</div>
+      <h3 id="statusTitulo" class="text-2xl font-black text-white mb-2">Verificando seu pagamento...</h3>
+      <p id="statusTexto" class="text-slate-400 text-sm mb-6">
+        Estamos confirmando a transação diretamente com o Mercado Pago. Aguarde alguns segundos.
+      </p>
+
+      <div id="areaDownload" class="hidden">
+        <a
+          id="linkDriveFinal"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="block w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-base transition neon-glow mb-3"
+        >
+          📂 ACESSAR PASTA NO GOOGLE DRIVE
+        </a>
+        <button
+          type="button"
+          id="btnCopiarDrive"
+          class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer"
+        >
+          Copiar Link do Drive
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="btnTentarNovamente"
+        class="hidden mt-3 w-full py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-bold cursor-pointer"
+      >
+        Já paguei — Verificar novamente
+      </button>
+
+      <button
+        type="button"
+        id="btnFecharModal"
+        class="mt-5 text-xs text-slate-500 hover:text-slate-300 underline cursor-pointer"
+      >
+        Fechar janela
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Animado de Compra Recente (Gatilho de Prova Social em Tempo Real) -->
+  <div
+    id="toastCompra"
+    role="status"
+    aria-live="polite"
+    class="toast-hidden fixed bottom-24 sm:bottom-6 left-4 z-40 max-w-xs sm:max-w-sm bg-[#10121d]/95 border border-emerald-500/35 backdrop-blur-md rounded-2xl p-3.5 shadow-2xl flex items-center gap-3"
+  >
+    <div class="w-10 h-10 rounded-full bg-emerald-500/15 border border-emerald-500/35 flex items-center justify-center text-lg shrink-0">
+      🔥
+    </div>
+    <div class="min-w-0 flex-1 text-left">
+      <div id="toastPessoa" class="text-xs sm:text-sm font-bold text-white truncate">
+        Gabriel S. acabou de comprar
+      </div>
+      <div id="toastDetalhe" class="text-[11px] text-emerald-400 font-medium">
+        São Paulo, SP • há 1 minuto
+      </div>
+    </div>
+    <button
+      type="button"
+      id="btnFecharToast"
+      aria-label="Fechar notificação de compra"
+      class="text-slate-400 hover:text-white text-xs px-1 cursor-pointer"
+    >
+      ✕
+    </button>
+  </div>
+
+  <!-- Botão Flutuante de Compra no Celular -->
+  <div class="fixed bottom-4 left-4 right-20 z-40 sm:hidden">
+    <button
+      type="button"
+      id="btnComprarMobile"
+      data-email-input="emailClienteTopo"
+      class="btn-checkout w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs shadow-2xl neon-glow cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      GARANTIR PACK POR R$ 9,99 →
+    </button>
+  </div>
+
+  <!-- Ícone Flutuante do WhatsApp (Suporte - 5511926840293) -->
+  <a
+    href="https://wa.me/5511926840293?text=Ol%C3%A1%2C%20falo%20com%20o%20suporte%3F%20Tenho%20d%C3%BAvidas%20ou%20reclama%C3%A7%C3%B5es%20sobre%20o%20Pack%20de%20%2B5.000%20V%C3%ADdeos%20Virais."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Suporte no WhatsApp"
+    title="Suporte no WhatsApp"
+    class="fixed bottom-4 right-4 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1ebe5d] text-black font-extrabold px-4 py-3 rounded-full shadow-2xl transition transform hover:scale-105"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="24" height="24" fill="currentColor" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.53 1.73 6.5L3.1 29l6.67-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-2.06 0-4.08-.55-5.84-1.6l-.42-.25-3.96 1.04 1.06-3.86-.27-.44A10.74 10.74 0 0 1 5.2 16c0-5.96 4.84-10.8 10.8-10.8S26.8 10.04 26.8 16 21.96 26.8 16 26.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.27-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.86-1.6-1.92-1.79-2.24-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.41-.03-.57-.08-.16-.74-1.79-1.02-2.45-.27-.64-.54-.56-.74-.57h-.63c-.22 0-.57.08-.87.41-.3.32-1.14 1.12-1.14 2.72 0 1.61 1.17 3.16 1.33 3.38.16.22 2.3 3.51 5.57 4.92.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.14-.3-.22-.62-.38z"/>
+    </svg>
+    <span class="hidden md:inline text-xs">Suporte WhatsApp</span>
+  </a>
+
+  <footer class="border-t border-white/10 py-8 pb-24 sm:pb-8 text-center text-xs text-slate-500">
+    © 2026 Acervo Viral Digital • Todos os direitos reservados • Pagamento processado com segurança pelo Mercado Pago.
+  </footer>
+
+  <script>
+    (function () {
+      let driveUrlLiberado = '';
+      let toastFechadoPeloUsuario = false;
+      let checkoutEmAndamento = false;
+
+      const comprasRecentes = [
+        { nome: 'Gabriel S. acabou de comprar', detalhe: 'São Paulo, SP • há 1 minuto' },
+        { nome: 'Bruna M. acabou de comprar', detalhe: 'Rio de Janeiro, RJ • há 2 minutos' },
+        { nome: 'Thiago A. acabou de comprar', detalhe: 'Belo Horizonte, MG • há 4 minutos' },
+        { nome: 'Larissa C. acabou de comprar', detalhe: 'Curitiba, PR • há 5 minutos' },
+        { nome: 'Matheus P. acabou de comprar', detalhe: 'Porto Alegre, RS • há 7 minutos' },
+        { nome: 'Juliana F. acabou de comprar', detalhe: 'Salvador, BA • há 8 minutos' }
+      ];
+
+      function configurarFaq() {
+        const botoes = document.querySelectorAll('.faq-trigger');
+        botoes.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.getAttribute('data-faq-target');
+            const conteudo = document.getElementById(targetId);
+            const seta = btn.querySelector('.faq-seta');
+            if (!conteudo) return;
+
+            const estaFechado = conteudo.classList.contains('hidden');
+            if (estaFechado) {
+              conteudo.classList.remove('hidden');
+              btn.setAttribute('aria-expanded', 'true');
+              if (seta) seta.textContent = '−';
+            } else {
+              conteudo.classList.add('hidden');
+              btn.setAttribute('aria-expanded', 'false');
+              if (seta) seta.textContent = '+';
+            }
+          });
+        });
+      }
+
+      function restaurarBotoesCheckout(todosBotoes, textoPadrao) {
+        todosBotoes.forEach((b) => {
+          b.disabled = false;
+          if (b.dataset.textoOriginal) {
+            b.textContent = b.dataset.textoOriginal;
+          } else if (textoPadrao) {
+            b.textContent = textoPadrao;
+          }
+        });
+        checkoutEmAndamento = false;
+      }
+
+      async function iniciarCheckout(btn, inputId) {
+        if (checkoutEmAndamento) return;
+
+        const todosBotoes = Array.from(document.querySelectorAll('.btn-checkout'));
+        const inputEmail = inputId ? document.getElementById(inputId) : null;
+        const email = inputEmail ? inputEmail.value.trim() : '';
+
+        todosBotoes.forEach((b) => {
+          if (!b.dataset.textoOriginal) {
+            b.dataset.textoOriginal = b.textContent;
+          }
+          b.disabled = true;
+          b.textContent = 'GERANDO CHECKOUT SEGURO...';
+        });
+        checkoutEmAndamento = true;
+
+        try {
+          const res = await fetch('/api/criar-pagamento', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email })
+          });
+
+          const rawText = await res.text();
+          let data = {};
+          try {
+            data = rawText ? JSON.parse(rawText) : {};
+          } catch (parseErr) {
+            data = {};
+          }
+
+          if (res.ok && data.init_point) {
+            try {
+              if (data.pedidoId) {
+                localStorage.setItem('ultimo_pedido_mp', data.pedidoId);
+              }
+            } catch (e) {}
+            window.location.href = data.init_point;
+          } else {
+            alert(data.error || 'Não foi possível iniciar o pagamento. Verifique a configuração na Vercel e tente novamente.');
+            restaurarBotoesCheckout(todosBotoes, btn ? btn.dataset.textoOriginal : '');
+          }
+        } catch (err) {
+          alert('Erro de conexão ao gerar pagamento. Verifique se o site está publicado na Vercel.');
+          restaurarBotoesCheckout(todosBotoes, btn ? btn.dataset.textoOriginal : '');
+        }
+      }
+
+      function configurarCheckouts() {
+        const botoes = document.querySelectorAll('.btn-checkout');
+        botoes.forEach((btn) => {
+          btn.dataset.textoOriginal = btn.textContent;
+          btn.addEventListener('click', () => {
+            const inputId = btn.getAttribute('data-email-input');
+            iniciarCheckout(btn, inputId);
+          });
+        });
+      }
+
+      async function verificarPagamento() {
+        const params = new URLSearchParams(window.location.search);
+        let pedidoSalvo = '';
+        try {
+          pedidoSalvo = localStorage.getItem('ultimo_pedido_mp') || '';
+        } catch (e) {}
+
+        const pedido = params.get('pedido') || pedidoSalvo;
+        const paymentId = params.get('payment_id') || params.get('collection_id');
+
+        if (!pedido && !paymentId) return;
+
+        const modal = document.getElementById('modalLiberacao');
+        if (modal) modal.classList.remove('hidden');
+
+        document.getElementById('statusIcone').textContent = '⏳';
+        document.getElementById('statusTitulo').textContent = 'Verificando seu pagamento...';
+        document.getElementById('statusTexto').textContent =
+          'Estamos confirmando a transação diretamente com o Mercado Pago. Aguarde alguns segundos.';
+        document.getElementById('areaDownload').classList.add('hidden');
+        document.getElementById('btnTentarNovamente').classList.add('hidden');
+
+        try {
+          const query = new URLSearchParams({
+            pedido: pedido || '',
+            payment_id: paymentId || ''
+          });
+          const res = await fetch('/api/verificar?' + query.toString());
+          const rawText = await res.text();
+          let data = {};
+          try {
+            data = rawText ? JSON.parse(rawText) : {};
+          } catch (parseErr) {
+            data = {};
+          }
+
+          if (res.ok && data.aprovado && data.driveUrl) {
+            driveUrlLiberado = data.driveUrl;
+            document.getElementById('statusIcone').
