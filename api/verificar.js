@@ -1,58 +1,88 @@
-import { MercadoPagoConfig, Payment } from 'mercadopago';
-
-const client = new MercadoPagoConfig({
-  accessToken: process.env.MP_ACCESS_TOKEN
-});
-
 export default async function handler(req, res) {
-  const { pedido, payment_id, collection_id } = req.query;
-  const mpPaymentId = payment_id || collection_id;
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Método não permitido' });
+  }
 
-  if (!pedido && !mpPaymentId) {
-    return res.status(400).json({ aprovado: false, mensagem: 'Pedido não informado.' });
+  const accessToken = process.env.MP_ACCESS_TOKEN;
+  const driveUrl = process.env.GOOGLE_DRIVE_URL;
+
+  if (!accessToken) {
+    return res.status(500).json({
+      aprovado: false,
+      mensagem: 'Variável MP_ACCESS_TOKEN não configurada na Vercel.'
+    });
+  }
+
+  if (!driveUrl) {
+    return res.status(500).json({
+      aprovado: false,
+      mensagem: 'Variável GOOGLE_DRIVE_URL não configurada na Vercel.'
+    });
   }
 
   try {
-    const payment = new Payment(client);
+    const { pedido = '', payment_id = '' } = req.query || {};
+    const pedidoLimpo = String(pedido).trim();
+    const paymentIdLimpo = String(payment_id).trim();
 
-    if (mpPaymentId && mpPaymentId !== 'null') {
-      const info = await payment.get({ id: mpPaymentId });
+    if (!pedidoLimpo && !paymentIdLimpo) {
+      return res.status(400).json({
+        aprovado: false,
+        mensagem: 'Identificador do pedido ou pagamento não informado.'
+      });
+    }
 
-      if (info.status === 'approved' && Number(info.transaction_amount) >= 9.99) {
-        return res.status(200).json({
-          aprovado: true,
-          driveUrl: process.env.GOOGLE_DRIVE_URL
-        });
+    let pagamentoAprovado = null;
+
+    if (paymentIdLimpo) {
+      const respPagamento = await fetch(
+        `https://api.mercadopago.com/v1/payments/${encodeURIComponent(paymentIdLimpo)}`,
+        {
+          headers: { 'Authorization': `Bearer ${accessToken}` }
+        }
+      );
+
+      if (respPagamento.ok) {
+        const dadosPagamento = await respPagamento.json();
+        if (dadosPagamento.status === 'approved') {
+          pagamentoAprovado = dadosPagamento;
+        }
       }
     }
 
-    if (pedido) {
-      const search = await payment.search({
-        options: {
-          external_reference: pedido,
-          sort: 'date_created',
-          criteria: 'desc'
-        }
+    if (!pagamentoAprovado && pedidoLimpo) {
+      const buscaUrl = new URL('https://api.mercadopago.com/v1/payments/search');
+      buscaUrl.searchParams.set('external_reference', pedidoLimpo);
+      buscaUrl.searchParams.set('sort', 'date_created');
+      buscaUrl.searchParams.set('criteria', 'desc');
+
+      const respBusca = await fetch(buscaUrl.toString(), {
+        headers: { 'Authorization': `Bearer ${accessToken}` }
       });
 
-      const pagamentoAprovado = search.results?.find(
-        (p) => p.status === 'approved' && Number(p.transaction_amount) >= 9.99
-      );
-
-      if (pagamentoAprovado) {
-        return res.status(200).json({
-          aprovado: true,
-          driveUrl: process.env.GOOGLE_DRIVE_URL
-        });
+      if (respBusca.ok) {
+        const dadosBusca = await respBusca.json();
+        const resultados = Array.isArray(dadosBusca.results) ? dadosBusca.results : [];
+        pagamentoAprovado = resultados.find((item) => item && item.status === 'approved') || null;
       }
+    }
+
+    if (pagamentoAprovado) {
+      return res.status(200).json({
+        aprovado: true,
+        driveUrl,
+        paymentId: pagamentoAprovado.id
+      });
     }
 
     return res.status(200).json({
       aprovado: false,
-      mensagem: 'Aguardando confirmação do pagamento pelo Mercado Pago...'
+      mensagem: 'Pagamento ainda não consta como aprovado. Se acabou de pagar, aguarde alguns segundos e clique em verificar novamente.'
     });
-  } catch (error) {
-    console.error('Erro ao verificar pagamento:', error);
-    return res.status(500).json({ aprovado: false, mensagem: 'Erro ao consultar pagamento.' });
+  } catch (err) {
+    return res.status(500).json({
+      aprovado: false,
+      mensagem: 'Erro ao consultar o status do pagamento no Mercado Pago.'
+    });
   }
 }
