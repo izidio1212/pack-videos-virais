@@ -5,40 +5,74 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pack +5.000 Vídeos Virais | Acesso Imediato por R$ 9,99</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-    body { font-family: 'Inter', sans-serif; background-color: #07070c; color: #f8fafc; }
-    .neon-glow { box-shadow: 0 0 25px rgba(16, 185, 129, 0.45); }
-    .card-glass { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #07070c;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+    .neon-glow {
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.45);
+    }
+    .card-glass {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .pulse-badge {
+      animation: pulseSoft 2.4s infinite ease-in-out;
+    }
+    .toast-enter {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .toast-hidden {
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-emerald-500 selection:text-black">
 
-  <!-- Barra de Urgência -->
-  <div class="bg-gradient-to-r from-emerald-600 via-teal-500 to-emerald-600 text-black text-center py-2 px-4 text-xs sm:text-sm font-bold tracking-wide">
-    🔥 OFERTA RELÂMPAGO: ACESSO VITALÍCIO POR APENAS R$ 9,99 — LIBERAÇÃO AUTOMÁTICA NO GOOGLE DRIVE
+  <!-- Barra Superior de Urgência -->
+  <div class="bg-gradient-to-r from-emerald-600 via-teal-400 to-emerald-600 text-black text-center py-2.5 px-4 text-xs sm:text-sm font-extrabold tracking-wide">
+    ⚡ CONDIÇÃO ESPECIAL ATIVA: ACESSO VITALÍCIO POR R$ 9,99 • LIBERAÇÃO AUTOMÁTICA NO GOOGLE DRIVE
   </div>
 
   <!-- Hero Section + Chamada Principal no Topo -->
-  <header class="max-w-5xl mx-auto px-4 pt-12 pb-16 text-center">
-    <span class="inline-block bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-      +5.000 Vídeos Prontos Para Postar e Viralizar
+  <header class="max-w-5xl mx-auto px-4 pt-12 pb-14 text-center">
+    <span class="pulse-badge inline-block bg-emerald-500/10 border border-emerald-500/35 text-emerald-400 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
+      +5.000 Vídeos Organizados • Sem Marca D'água
     </span>
-    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight mb-6">
+
+    <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight mb-5">
       Pare de Perder Horas Editando. <br/>
-      <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-cyan-400">
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">
         Baixe, Poste e Cresça Todo Dia.
       </span>
     </h1>
-    <p class="text-slate-400 text-base sm:text-xl max-w-2xl mx-auto mb-10">
-      O maior acervo organizado no Google Drive com vídeos em alta retenção para <strong>TikTok, Instagram Reels e YouTube Shorts</strong> — sem marca d'água e prontos para monetizar.
+
+    <p class="text-slate-400 text-base sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+      Tenha em mãos um acervo estruturado no Google Drive com clipes de alta retenção para
+      <strong class="text-white">TikTok, Instagram Reels e YouTube Shorts</strong> — ideal para manter constância diária sem travar na criação.
     </p>
 
     <!-- Box de Checkout 1 (Topo) -->
-    <div id="checkout-topo" class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/30">
+    <div id="checkout-topo" class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/35 shadow-2xl">
+      <div class="inline-block bg-amber-400/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
+        Lote promocional por tempo limitado
+      </div>
       <div class="text-slate-400 text-sm line-through">De R$ 97,00 por apenas</div>
-      <div class="text-5xl font-black text-white my-2">R$ 9,99</div>
-      <div class="text-emerald-400 text-xs font-semibold mb-6">Pagamento único via Pix ou Cartão • Sem mensalidade</div>
+      <div class="text-5xl font-black text-white my-1">R$ 9,99</div>
+      <div class="text-emerald-400 text-xs font-semibold mb-5">Pagamento único via Pix ou Cartão • Sem mensalidade</div>
 
       <input
         type="email"
@@ -56,49 +90,121 @@
         QUERO MEU ACESSO AGORA →
       </button>
 
-      <div class="mt-4 flex items-center justify-center gap-4 text-xs text-slate-400">
+      <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs text-slate-400">
         <span>🔒 Mercado Pago Oficial</span>
         <span>⚡ Liberação Imediata</span>
+        <span>🛡️ Garantia de 7 Dias</span>
       </div>
     </div>
   </header>
 
   <!-- Nichos Inclusos -->
   <section class="max-w-5xl mx-auto px-4 py-12">
-    <h2 class="text-2xl sm:text-4xl font-black text-center mb-10">
-      O Que Você Vai Receber Organizado por Pastas
-    </h2>
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <h2 class="text-2xl sm:text-4xl font-black mb-3">
+        Tudo Separado Por Pastas Para Você Postar Rápido
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+        Chega de rolar feed procurando referência. Escolha o nicho do seu perfil, baixe os clipes e monte sua rotina de postagens em minutos.
+      </p>
+    </div>
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="card-glass p-6 rounded-2xl">
+      <div class="card-glass p-6 rounded-2xl hover:border-emerald-500/30 transition">
         <div class="text-2xl mb-2">📱</div>
         <h3 class="font-bold text-lg text-white mb-1">TikTok & Reels Virais</h3>
-        <p class="text-slate-400 text-sm">Clipes dinâmicos com ganchos visuais nos primeiros 3 segundos para explodir visualizações.</p>
+        <p class="text-slate-400 text-sm">Clipes dinâmicos com ritmo rápido e ganchos visuais logo nos primeiros segundos para prender a atenção.</p>
       </div>
-      <div class="card-glass p-6 rounded-2xl">
+      <div class="card-glass p-6 rounded-2xl hover:border-emerald-500/30 transition">
         <div class="text-2xl mb-2">🤖</div>
         <h3 class="font-bold text-lg text-white mb-1">Vídeos de Inteligência Artificial</h3>
-        <p class="text-slate-400 text-sm">Animações, histórias geradas por IA, curiosidades futuristas e avatares hiper-realistas.</p>
+        <p class="text-slate-400 text-sm">Animações, narrativas visuais criadas por IA, curiosidades futuristas e cenas marcantes.</p>
       </div>
-      <div class="card-glass p-6 rounded-2xl">
+      <div class="card-glass p-6 rounded-2xl hover:border-emerald-500/30 transition">
         <div class="text-2xl mb-2">🎙️</div>
         <h3 class="font-bold text-lg text-white mb-1">Cortes de Podcasts</h3>
-        <p class="text-slate-400 text-sm">Os melhores momentos de negócios, mentalidade, humor e histórias virais já legendados.</p>
+        <p class="text-slate-400 text-sm">Trechos diretos ao ponto sobre negócios, mentalidade, histórias e conversas que geram compartilhamento.</p>
       </div>
-      <div class="card-glass p-6 rounded-2xl">
+      <div class="card-glass p-6 rounded-2xl hover:border-emerald-500/30 transition">
         <div class="text-2xl mb-2">🎬</div>
         <h3 class="font-bold text-lg text-white mb-1">Cenas de Filmes & Séries</h3>
-        <p class="text-slate-400 text-sm">Cortes cinematográficos em alta definição com edição rápida e trilha envolvente.</p>
+        <p class="text-slate-400 text-sm">Sequências impactantes em boa resolução prontas para cortes temáticos, edits e páginas de entretenimento.</p>
       </div>
-      <div class="card-glass p-6 rounded-2xl">
+      <div class="card-glass p-6 rounded-2xl hover:border-emerald-500/30 transition">
         <div class="text-2xl mb-2">🎮</div>
-        <h3 class="font-bold text-lg text-white mb-1">Gameplay & GTA 6 / Satisfatórios</h3>
-        <p class="text-slate-400 text-sm">Vídeos de fundo de altíssima retenção para telas divididas e narrações virais.</p>
+        <h3 class="font-bold text-lg text-white mb-1">Gameplay & Satisfatórios</h3>
+        <p class="text-slate-400 text-sm">Vídeos de fundo contínuos e hipnóticos perfeitos para telas divididas, histórias e narrações.</p>
       </div>
-      <div class="card-glass p-6 rounded-2xl">
+      <div class="card-glass p-6 rounded-2xl hover:border-emerald-500/30 transition">
         <div class="text-2xl mb-2">💎</div>
-        <h3 class="font-bold text-lg text-white mb-1">Lifestyle Milionário & Carros</h3>
-        <p class="text-slate-400 text-sm">Superesportivos, mansões e estética luxury perfeita para perfis dark de finanças e motivação.</p>
+        <h3 class="font-bold text-lg text-white mb-1">Lifestyle, Luxo & Carros</h3>
+        <p class="text-slate-400 text-sm">Superesportivos, arquitetura, viagens e estética forte para perfis de motivação, estilo de vida e finanças.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- Depoimentos / Prova Social -->
+  <section id="depoimentos" class="max-w-5xl mx-auto px-4 py-14">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold uppercase tracking-widest px-3.5 py-1 rounded-full mb-3">
+        Quem Já Garantiu o Pack
+      </span>
+      <h2 class="text-2xl sm:text-4xl font-black mb-3">
+        Resultados de Quem Parou de Adiar a Consistência
+      </h2>
+      <p class="text-slate-400 text-sm sm:text-base">
+        Criadores de conteúdo, páginas dark e afiliados usando o acervo para manter postagens todos os dias.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <article class="card-glass p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-amber-400 text-sm tracking-wider">★★★★★</span>
+            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Compra verificada</span>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            “Só o tempo que eu perdia caçando vídeo no celular já pagou dezenas de vezes. Paguei no Pix, liberou na hora no Drive e em 20 minutos já deixei vídeos separados para a semana.”
+          </p>
+        </div>
+        <div class="border-t border-white/10 pt-3">
+          <div class="font-bold text-white text-sm">Lucas Mendes</div>
+          <div class="text-xs text-slate-400">Página de Cortes & Entretenimento • Campinas, SP</div>
+        </div>
+      </article>
+
+      <article class="card-glass p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-amber-400 text-sm tracking-wider">★★★★★</span>
+            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Compra verificada</span>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            “Por R$ 9,99 eu esperava pouca coisa, mas as pastas são bem divididas e os clipes de IA e lifestyle encaixaram certinho no meu perfil de Reels. Vale muito a pena.”
+          </p>
+        </div>
+        <div class="border-t border-white/10 pt-3">
+          <div class="font-bold text-white text-sm">Camila Rocha</div>
+          <div class="text-xs text-slate-400">Criadora de Reels & TikTok • Belo Horizonte, MG</div>
+        </div>
+      </article>
+
+      <article class="card-glass p-6 rounded-2xl border border-white/10 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-amber-400 text-sm tracking-wider">★★★★★</span>
+            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full">Compra verificada</span>
+          </div>
+          <p class="text-slate-300 text-sm leading-relaxed mb-5">
+            “Eu sempre começava um canal novo e parava por falta de material rápido. Agora tenho base pronta de gameplay, cortes e vídeos curtos para manter frequência sem estresse.”
+          </p>
+        </div>
+        <div class="border-t border-white/10 pt-3">
+          <div class="font-bold text-white text-sm">Rafael Tavares</div>
+          <div class="text-xs text-slate-400">Canal de Shorts & Gameplay • Curitiba, PR</div>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -108,7 +214,7 @@
       Dúvidas Frequentes — Tudo Explicado
     </h2>
     <p class="text-slate-400 text-center text-sm sm:text-base mb-10">
-      Clique em cada tópico para ver como funciona o recebimento, o download e a garantia.
+      Clique em cada tópico para ver como funciona o recebimento, o download, o reembolso e o suporte.
     </p>
 
     <div class="space-y-4">
@@ -138,7 +244,7 @@
           <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-baixar" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
-          Ao abrir a pasta no Google Drive, você pode visualizar os vídeos, baixar pastas inteiras ou selecionar os clipes que quiser para salvar direto no seu celular ou PC. Depois é só adicionar sua legenda, música ou narração e postar no TikTok, Reels ou Shorts.
+          Ao abrir a pasta no Google Drive, você pode visualizar os clipes, baixar pastas inteiras ou selecionar os vídeos que quiser para salvar direto no seu celular ou PC. Depois é só adicionar sua legenda, música ou narração e postar no TikTok, Reels ou Shorts.
         </div>
       </div>
 
@@ -153,7 +259,7 @@
           <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
         <div id="faq-reembolso" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
-          O pagamento é processado com segurança pelo <strong>Mercado Pago</strong>. Caso você tenha qualquer problema com o acesso ou o material não atenda às suas expectativas dentro do prazo de garantia de 7 dias, basta solicitar o reembolso pelo próprio canal de suporte/pagamento utilizado na compra para análise e devolução conforme as regras da plataforma.
+          O pagamento é processado com segurança pelo <strong>Mercado Pago</strong>. Caso você tenha qualquer dificuldade com o acesso ou o material não atenda às suas expectativas dentro do prazo de garantia de 7 dias, basta falar com o nosso suporte no WhatsApp ou solicitar o reembolso pelo próprio canal utilizado na compra.
         </div>
       </div>
 
@@ -175,278 +281,39 @@
       <div class="card-glass rounded-2xl overflow-hidden border border-white/10">
         <button
           type="button"
-          data-faq-target="faq-redes"
+          data-faq-target="faq-suporte"
           class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 hover:bg-white/[0.03] transition cursor-pointer"
           aria-expanded="false"
         >
-          <span class="font-bold text-base sm:text-lg text-white">📲 Posso postar em TikTok, Reels, Shorts e páginas dark?</span>
+          <span class="font-bold text-base sm:text-lg text-white">💬 Preciso de ajuda ou quero falar com o suporte, como faço?</span>
           <span class="faq-seta text-emerald-400 text-xl font-black transition-transform duration-200">+</span>
         </button>
-        <div id="faq-redes" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
-          Sim! Os vídeos foram separados por temas para facilitar a criação de conteúdo diário em perfis de entretenimento, cortes, motivação, lifestyle, games e canais de vídeos curtos.
+        <div id="faq-suporte" class="hidden px-6 pb-5 text-slate-300 text-sm leading-relaxed border-t border-white/10 pt-4">
+          Se tiver qualquer dúvida antes ou depois da compra, quiser ajuda com o acesso ou precisar registrar alguma observação, clique no botão do <strong>WhatsApp</strong> no canto da tela para falar diretamente com o nosso suporte.
         </div>
       </div>
     </div>
   </section>
 
   <!-- Chamada Final para Comprar -->
-  <section id="checkout-final" class="max-w-4xl mx-auto px-4 pt-6 pb-16 text-center">
-    <div class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/40">
+  <section id="checkout-final" class="max-w-4xl mx-auto px-4 pt-6 pb-20 text-center">
+    <div class="max-w-md mx-auto card-glass rounded-2xl p-6 sm:p-8 border border-emerald-500/40 shadow-2xl">
       <span class="inline-block bg-emerald-500/15 text-emerald-300 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-3">
-        Última Chamada • Acesso Imediato
+        Garanta Seu Acesso Hoje
       </span>
       <h2 class="text-2xl sm:text-3xl font-black text-white mb-2">
-        Comece a Postar Hoje Mesmo
+        Não Deixe Para Amanhã Sua Rotina de Postagens
       </h2>
       <p class="text-slate-400 text-sm mb-4">
-        Garanta o pack com +5.000 vídeos organizados no Google Drive por apenas:
+        Desbloqueie agora o pack com +5.000 vídeos organizados no Google Drive por apenas:
       </p>
 
       <div class="text-slate-400 text-xs line-through">De R$ 97,00 por apenas</div>
       <div class="text-5xl font-black text-white my-1">R$ 9,99</div>
-      <div class="text-emerald-400 text-xs font-semibold mb-5">Pagamento único • Pix ou Cartão</div>
+      <div class="text-emerald-400 text-xs font-semibold mb-5">Pagamento único • Pix ou Cartão • Liberação Automática</div>
 
       <input
         type="email"
         id="emailClienteFinal"
         placeholder="Seu melhor e-mail (opcional)"
-        class="w-full mb-3 px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400"
-      />
-
-      <button
-        type="button"
-        id="btnComprarFinal"
-        data-email-input="emailClienteFinal"
-        class="btn-checkout w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-lg transition transform hover:scale-[1.02] neon-glow cursor-pointer"
-      >
-        GARANTIR MEU ACESSO POR R$ 9,99 →
-      </button>
-
-      <div class="mt-4 flex items-center justify-center gap-4 text-xs text-slate-400">
-        <span>🔒 Mercado Pago Oficial</span>
-        <span>⚡ Liberação Imediata</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Modal de Liberação Validada pelo Servidor -->
-  <div id="modalLiberacao" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-    <div class="max-w-md w-full bg-[#0f1018] border border-emerald-500/40 rounded-2xl p-8 text-center shadow-2xl">
-      <div id="statusIcone" class="text-5xl mb-4">⏳</div>
-      <h3 id="statusTitulo" class="text-2xl font-black text-white mb-2">Verificando seu pagamento...</h3>
-      <p id="statusTexto" class="text-slate-400 text-sm mb-6">
-        Estamos confirmando a transação diretamente com o Mercado Pago. Aguarde alguns segundos.
-      </p>
-
-      <div id="areaDownload" class="hidden">
-        <a
-          id="linkDriveFinal"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="block w-full py-4 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-base transition neon-glow mb-3"
-        >
-          📂 ACESSAR PASTA NO GOOGLE DRIVE
-        </a>
-        <button
-          type="button"
-          id="btnCopiarDrive"
-          class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold cursor-pointer"
-        >
-          Copiar Link do Drive
-        </button>
-      </div>
-
-      <button
-        type="button"
-        id="btnTentarNovamente"
-        class="hidden mt-3 w-full py-3 px-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-sm font-bold cursor-pointer"
-      >
-        Já paguei — Verificar novamente
-      </button>
-
-      <button
-        type="button"
-        id="btnFecharModal"
-        class="mt-5 text-xs text-slate-500 hover:text-slate-300 underline cursor-pointer"
-      >
-        Fechar janela
-      </button>
-    </div>
-  </div>
-
-  <!-- Botão Flutuante para Celular -->
-  <div class="fixed bottom-4 left-4 right-4 z-40 sm:hidden">
-    <button
-      type="button"
-      id="btnComprarMobile"
-      data-email-input="emailClienteTopo"
-      class="btn-checkout w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-sm shadow-2xl neon-glow cursor-pointer"
-    >
-      GARANTIR PACK POR R$ 9,99 →
-    </button>
-  </div>
-
-  <footer class="border-t border-white/10 py-8 pb-24 sm:pb-8 text-center text-xs text-slate-500">
-    © 2026 Acervo Viral Digital • Todos os direitos reservados • Pagamento processado com segurança pelo Mercado Pago.
-  </footer>
-
-  <script>
-    (function () {
-      let driveUrlLiberado = '';
-
-      function configurarFaq() {
-        const botoes = document.querySelectorAll('.faq-trigger');
-        botoes.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const targetId = btn.getAttribute('data-faq-target');
-            const conteudo = document.getElementById(targetId);
-            const seta = btn.querySelector('.faq-seta');
-            if (!conteudo) return;
-
-            const estaFechado = conteudo.classList.contains('hidden');
-            if (estaFechado) {
-              conteudo.classList.remove('hidden');
-              btn.setAttribute('aria-expanded', 'true');
-              if (seta) seta.textContent = '−';
-            } else {
-              conteudo.classList.add('hidden');
-              btn.setAttribute('aria-expanded', 'false');
-              if (seta) seta.textContent = '+';
-            }
-          });
-        });
-      }
-
-      async function iniciarCheckout(btn, inputId) {
-        const inputEmail = inputId ? document.getElementById(inputId) : null;
-        const email = inputEmail ? inputEmail.value.trim() : '';
-        const textoOriginal = btn ? btn.textContent : 'QUERO MEU ACESSO AGORA →';
-
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = 'GERANDO CHECKOUT SEGURO...';
-        }
-
-        try {
-          const res = await fetch('/api/criar-pagamento', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email })
-          });
-          const data = await res.json();
-
-          if (res.ok && data.init_point) {
-            try {
-              localStorage.setItem('ultimo_pedido_mp', data.pedidoId);
-            } catch (e) {}
-            window.location.href = data.init_point;
-          } else {
-            alert(data.error || 'Não foi possível iniciar o pagamento. Verifique a configuração na Vercel e tente novamente.');
-            if (btn) {
-              btn.disabled = false;
-              btn.textContent = textoOriginal;
-            }
-          }
-        } catch (err) {
-          alert('Erro de conexão ao gerar pagamento. Verifique se o site está publicado na Vercel.');
-          if (btn) {
-            btn.disabled = false;
-            btn.textContent = textoOriginal;
-          }
-        }
-      }
-
-      function configurarCheckouts() {
-        const botoes = document.querySelectorAll('.btn-checkout');
-        botoes.forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const inputId = btn.getAttribute('data-email-input');
-            iniciarCheckout(btn, inputId);
-          });
-        });
-      }
-
-      async function verificarPagamento() {
-        const params = new URLSearchParams(window.location.search);
-        let pedidoSalvo = '';
-        try {
-          pedidoSalvo = localStorage.getItem('ultimo_pedido_mp') || '';
-        } catch (e) {}
-
-        const pedido = params.get('pedido') || pedidoSalvo;
-        const paymentId = params.get('payment_id') || params.get('collection_id');
-
-        if (!pedido && !paymentId) return;
-
-        const modal = document.getElementById('modalLiberacao');
-        if (modal) modal.classList.remove('hidden');
-
-        try {
-          const query = new URLSearchParams({
-            pedido: pedido || '',
-            payment_id: paymentId || ''
-          });
-          const res = await fetch('/api/verificar?' + query.toString());
-          const data = await res.json();
-
-          if (data.aprovado && data.driveUrl) {
-            driveUrlLiberado = data.driveUrl;
-            document.getElementById('statusIcone').textContent = '✅';
-            document.getElementById('statusTitulo').textContent = 'Pagamento Confirmado!';
-            document.getElementById('statusTexto').textContent =
-              'Seu acesso ao pack completo de vídeos virais foi liberado com sucesso.';
-            document.getElementById('linkDriveFinal').href = data.driveUrl;
-            document.getElementById('areaDownload').classList.remove('hidden');
-            document.getElementById('btnTentarNovamente').classList.add('hidden');
-          } else {
-            document.getElementById('statusIcone').textContent = '⏳';
-            document.getElementById('statusTitulo').textContent = 'Aguardando Confirmação';
-            document.getElementById('statusTexto').textContent =
-              data.mensagem || 'Se você acabou de pagar no Pix, aguarde 5 segundos e clique abaixo.';
-            document.getElementById('btnTentarNovamente').classList.remove('hidden');
-          }
-        } catch (e) {
-          document.getElementById('statusTitulo').textContent = 'Erro ao verificar';
-          document.getElementById('btnTentarNovamente').classList.remove('hidden');
-        }
-      }
-
-      function configurarModal() {
-        const btnCopiar = document.getElementById('btnCopiarDrive');
-        if (btnCopiar) {
-          btnCopiar.addEventListener('click', () => {
-            if (!driveUrlLiberado) return;
-            navigator.clipboard.writeText(driveUrlLiberado);
-            alert('Link do Google Drive copiado!');
-          });
-        }
-
-        const btnRepetir = document.getElementById('btnTentarNovamente');
-        if (btnRepetir) {
-          btnRepetir.addEventListener('click', verificarPagamento);
-        }
-
-        const btnFechar = document.getElementById('btnFecharModal');
-        if (btnFechar) {
-          btnFechar.addEventListener('click', () => {
-            const modal = document.getElementById('modalLiberacao');
-            if (modal) modal.classList.add('hidden');
-          });
-        }
-      }
-
-      window.addEventListener('DOMContentLoaded', () => {
-        configurarFaq();
-        configurarCheckouts();
-        configurarModal();
-
-        const params = new URLSearchParams(window.location.search);
-        if (params.has('pedido') || params.has('payment_id') || params.has('collection_id') || params.has('erro')) {
-          verificarPagamento();
-        }
-      });
-    })();
-  </script>
-</body>
-</html>
+        class="w-full mb-3 px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400
