@@ -1,30 +1,37 @@
-import { MercadoPagoConfig, Payment } from 'mercadopago';
-
-const client = new MercadoPagoConfig({
-  accessToken: process.env.MP_ACCESS_TOKEN
-});
-
 export default async function handler(req, res) {
-  if (req.method !== 'POST') {
-    return res.status(200).send('OK');
+  if (req.method === 'GET') {
+    return res.status(200).json({ ok: true, servico: 'webhook-mercadopago' });
   }
 
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Método não permitido' });
+  }
+
+  const accessToken = process.env.MP_ACCESS_TOKEN;
+
   try {
-    const paymentId = req.body?.data?.id || req.query?.['data.id'];
-    const type = req.body?.type || req.query?.type;
+    const query = req.query || {};
+    const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
 
-    if (type === 'payment' && paymentId) {
-      const payment = new Payment(client);
-      const info = await payment.get({ id: paymentId });
+    const tipo = query.type || query.topic || body.type || body.topic || '';
+    const paymentId =
+      query['data.id'] ||
+      query.id ||
+      (body.data && body.data.id) ||
+      (tipo === 'payment' ? body.id : '') ||
+      '';
 
-      if (info.status === 'approved' && Number(info.transaction_amount) >= 9.99) {
-        console.log(`Pagamento APROVADO | Pedido: ${info.external_reference} | ID MP: ${paymentId}`);
-      }
+    if (accessToken && paymentId && (tipo === 'payment' || !tipo)) {
+      await fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(String(paymentId))}`, {
+        method: 'GET',
+        headers: {
+          'Authorization': `Bearer ${accessToken}`
+        }
+      });
     }
 
     return res.status(200).json({ received: true });
-  } catch (error) {
-    console.error('Erro no webhook:', error);
-    return res.status(500).json({ error: 'Erro interno no webhook' });
+  } catch (err) {
+    return res.status(200).json({ received: true });
   }
 }
